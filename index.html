@@ -1,27 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Painel Econômico</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f5;
+            padding: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 200px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .valor {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1456a0;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Dashboard de Indicadores Econômicos</h1>
 
-    <h2>Histórico do IPCA</h2>
+    <h1>Painel de Indicadores Econômicos</h1>
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Data</th>
-                <th>IPCA (%)</th>
-            </tr>
-        </thead>
+    <div class="container">
 
-        <tbody id="tabela-ipca">
-        </tbody>
-    </table>
+        <div class="card">
+            <h3>IPCA</h3>
+            <p id="ipca" class="valor">Carregando...</p>
+            <small id="data-ipca"></small>
+        </div>
+
+        <div class="card">
+            <h3>Selic</h3>
+            <p id="selic" class="valor">Carregando...</p>
+            <small id="data-selic"></small>
+        </div>
+
+        <div class="card">
+            <h3>Dólar</h3>
+            <p id="dolar" class="valor">Carregando...</p>
+            <small id="data-dolar"></small>
+        </div>
+
+    </div>
 
     <script src="API.js"></script>
+
 </body>
 </html>
