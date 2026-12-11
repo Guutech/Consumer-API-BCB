@@ -1,0 +1,26 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f5;
+    padding: 30px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.valor {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1456a0;
+}
