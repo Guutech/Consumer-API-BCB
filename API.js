@@ -1,3 +1,4 @@
+
 async function buscarIPCA() {
 
     const url = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/12?formato=json";
@@ -6,16 +7,30 @@ async function buscarIPCA() {
 
         const response = await fetch(url);
 
+        if (!response.ok) {
+            throw new Error("Erro ao consultar API");
+        }
+
         const dados = await response.json();
 
-        console.log(dados);
+        const tabela = document.getElementById("tabela-ipca");
+
+        dados.forEach(item => {
+
+            tabela.innerHTML += `
+                <tr>
+                    <td>${item.data}</td>
+                    <td>${item.valor}%</td>
+                </tr>
+            `;
+
+        });
 
     } catch (error) {
 
-        console.log("Erro ao consumir API:", error);
+        console.log("Erro:", error);
 
     }
-
 }
 
 buscarIPCA();
