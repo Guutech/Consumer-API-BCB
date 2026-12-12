@@ -1,46 +1,143 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Radar Econômico com dados oficiais da API SGS do Banco Central do Brasil: IPCA, Meta Selic e Dólar americano.">
+    <title>Radar Econômico | Banco Central do Brasil</title>
 
-    <title>Painel Econômico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Importando CSS -->
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-    <h1>Painel de Indicadores Econômicos</h1>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <div class="cabecalho-texto">
+                <span class="etiqueta-fonte">Banco Central do Brasil • API SGS</span>
+                <h1>Radar Econômico</h1>
+                <p class="subtitulo">Painel de acompanhamento dos principais indicadores macroeconômicos oficiais.</p>
+            </div>
 
-    <div class="container">
+            <div class="cabecalho-acoes">
+                <span id="status-atualizacao" class="status-atualizacao" aria-live="polite">Aguardando consulta...</span>
+                <button id="btn-atualizar" class="btn-atualizar" type="button">Atualizar dados</button>
+            </div>
+        </div>
+    </header>
 
-        <div class="card">
-            <h3>IPCA</h3>
-            <p id="ipca" class="valor">Carregando...</p>
-            <small id="data-ipca"></small>
+    <main id="conteudo-principal" class="conteudo-principal">
+        <div id="mensagem-erro" class="mensagem-erro" role="alert" hidden>
+            <div class="mensagem-erro-texto">
+                <strong>Não foi possível carregar os indicadores.</strong>
+                <span id="texto-erro">Verifique sua conexão com a internet ou tente novamente em instantes.</span>
+            </div>
+            <button id="btn-tentar-novamente" class="btn-tentar-novamente" type="button">Tentar novamente</button>
         </div>
 
-        <div class="card">
-            <h3>Selic</h3>
-            <p id="selic" class="valor">Carregando...</p>
-            <small id="data-selic"></small>
-        </div>
+        <section aria-labelledby="titulo-indicadores" class="secao-indicadores">
+            <div class="secao-cabecalho">
+                <h2 id="titulo-indicadores">Indicadores em destaque</h2>
+                <span class="secao-observacao">Valores mais recentes disponíveis na base do Banco Central</span>
+            </div>
 
-        <div class="card">
-            <h3>Dólar</h3>
-            <p id="dolar" class="valor">Carregando...</p>
-            <small id="data-dolar"></small>
-        </div>
+            <div class="container">
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h3>IPCA</h3>
+                            <span class="codigo-serie">Série SGS 433</span>
+                        </div>
+                        <span class="unidade-badge">% mensal</span>
+                    </div>
+                    <p id="ipca" class="valor">Carregando...</p>
+                    <p class="descricao-indicador">Variação mensal da inflação oficial medida pelo IBGE.</p>
+                    <div class="card-rodape">
+                        <small id="data-ipca" class="data-referencia">Referência: --</small>
+                    </div>
+                </article>
 
-    </div>
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h3>Selic (Meta)</h3>
+                            <span class="codigo-serie">Série SGS 432</span>
+                        </div>
+                        <span class="unidade-badge">% ao ano</span>
+                    </div>
+                    <p id="selic" class="valor">Carregando...</p>
+                    <p class="descricao-indicador">Meta da taxa básica de juros definida pelo Copom.</p>
+                    <div class="card-rodape">
+                        <small id="data-selic" class="data-referencia">Referência: --</small>
+                    </div>
+                </article>
 
-    <!-- Importando JavaScript -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h3>Dólar</h3>
+                            <span class="codigo-serie">Série SGS 1</span>
+                        </div>
+                        <span class="unidade-badge">R$ / US$</span>
+                    </div>
+                    <p id="dolar" class="valor">Carregando...</p>
+                    <p class="descricao-indicador">Cotação do dólar americano para venda.</p>
+                    <div class="card-rodape">
+                        <small id="data-dolar" class="data-referencia">Referência: --</small>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-graficos" class="secao-graficos">
+            <div class="secao-cabecalho">
+                <h2 id="titulo-graficos">Séries históricas</h2>
+                <span class="secao-observacao">Gráficos independentes para respeitar as unidades de cada indicador</span>
+            </div>
+
+            <div class="graficos-grid">
+                <article class="grafico-card">
+                    <div class="grafico-cabecalho">
+                        <div>
+                            <h3>Evolução do IPCA</h3>
+                            <p class="grafico-subtitulo">Últimos 12 registros disponíveis (% mensal)</p>
+                        </div>
+                        <span class="unidade-badge">% a.m.</span>
+                    </div>
+                    <div class="grafico-area">
+                        <canvas id="graficoIPCA" aria-label="Gráfico de linhas com a evolução mensal do IPCA"></canvas>
+                    </div>
+                </article>
+
+                <article class="grafico-card">
+                    <div class="grafico-cabecalho">
+                        <div>
+                            <h3>Evolução do Dólar</h3>
+                            <p class="grafico-subtitulo">Últimos 30 registros disponíveis (cotação de venda em R$)</p>
+                        </div>
+                        <span class="unidade-badge">R$ / US$</span>
+                    </div>
+                    <div class="grafico-area">
+                        <canvas id="graficoDolar" aria-label="Gráfico de linhas com a evolução da cotação de venda do dólar"></canvas>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Fonte oficial: API de Dados Abertos do Banco Central do Brasil (SGS — séries 433, 432 e 1).</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="API.js"></script>
-
 </body>
+
 </html>
